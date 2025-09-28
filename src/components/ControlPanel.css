@@ -1,0 +1,455 @@
+.control-panel {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(25, 25, 25, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.control-panel.expanded {
+  width: 300px;
+  height: auto;
+  max-height: calc(100vh - 160px);
+}
+
+
+.panel-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(234, 184, 78, 0.08) 0%, rgba(242, 212, 149, 0.03) 100%);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.panel-header:hover {
+  background: linear-gradient(135deg, rgba(234, 184, 78, 0.12) 0%, rgba(242, 212, 149, 0.06) 100%);
+}
+
+.header-icon {
+  color: #EAB84E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #EAB84E;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  background: rgba(234, 184, 78, 0.15);
+  border-color: rgba(234, 184, 78, 0.3);
+  transform: scale(1.05);
+}
+
+.toggle-btn .rotated {
+  transform: rotate(180deg);
+}
+
+.panel-content {
+  padding: 1rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.control-section {
+  margin-bottom: 1rem;
+}
+
+.control-section:last-child {
+  margin-bottom: 0;
+}
+
+.control-section h4 {
+  color: #EAB84E;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.toggle-all-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.toggle-all-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Date Controls */
+.date-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.date-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #EAB84E;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.date-btn:hover {
+  background: rgba(234, 184, 78, 0.15);
+  border-color: rgba(234, 184, 78, 0.3);
+  transform: scale(1.05);
+}
+
+.date-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.date-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 0.4rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.date-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.today-btn {
+  background: linear-gradient(135deg, #EAB84E 0%, #F2D495 100%);
+  border: none;
+  color: #171208;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.3s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.today-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234, 184, 78, 0.3);
+}
+
+/* Layer Controls */
+.layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.layer-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 0.75rem;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.layer-item.active {
+  background: rgba(234, 184, 78, 0.08);
+  border-color: rgba(234, 184, 78, 0.2);
+  box-shadow: 0 0 0 1px rgba(234, 184, 78, 0.1);
+}
+
+.layer-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.layer-icon {
+  color: #EAB84E;
+  display: flex;
+  align-items: center;
+}
+
+
+.layer-name {
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.layer-controls {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: 0.3s;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider {
+  background-color: #EAB84E;
+  border-color: rgba(234, 184, 78, 0.3);
+  box-shadow: 0 0 0 1px rgba(234, 184, 78, 0.2);
+}
+
+input:checked + .slider:before {
+  transform: translateX(18px);
+  box-shadow: 0 2px 6px rgba(234, 184, 78, 0.3);
+}
+
+.opacity-control {
+  flex: 1;
+}
+
+.opacity-slider {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #EAB84E;
+  cursor: pointer;
+}
+
+.opacity-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #EAB84E;
+  cursor: pointer;
+  border: none;
+}
+
+
+/* Anomaly Controls */
+.anomaly-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #EAB84E;
+  margin-bottom: 4px;
+}
+
+.control-group select {
+  padding: 8px 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #1a1a1a;
+  color: #f5f5f5;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease;
+}
+
+.control-group select:focus {
+  outline: none;
+  border-color: #EAB84E;
+  box-shadow: 0 0 0 2px rgba(234, 184, 78, 0.2);
+}
+
+.control-group select:hover {
+  border-color: #666;
+}
+
+/* Active Layers */
+.active-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.active-layer-tag {
+  background: rgba(234, 184, 78, 0.1);
+  border: 1px solid rgba(234, 184, 78, 0.2);
+  color: #EAB84E;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .control-panel {
+    left: 15px;
+    top: 15px;
+  }
+  
+  .control-panel.collapsed {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .control-panel.expanded {
+    width: calc(100vw - 20px);
+    max-width: 300px;
+  }
+  
+  .panel-header {
+    padding: 0.75rem;
+    min-height: 50px;
+  }
+  
+  .panel-content {
+    max-height: calc(100vh - 200px);
+  }
+}
+
+@media (max-width: 480px) {
+  .control-panel {
+    left: 10px;
+    top: 10px;
+  }
+  
+  .control-panel.collapsed {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .control-panel.expanded {
+    width: calc(100vw - 10px);
+    max-width: 280px;
+  }
+  
+  .panel-header {
+    padding: 0.5rem;
+    min-height: 45px;
+  }
+  
+  .layer-item {
+    padding: 0.5rem;
+  }
+  
+  .layer-info {
+    gap: 0.5rem;
+  }
+  
+  .layer-icon {
+    font-size: 1rem;
+  }
+}
+

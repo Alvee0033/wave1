@@ -1,0 +1,479 @@
+.anomaly-button-container {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  z-index: 1000;
+}
+
+.anomaly-button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(25, 25, 25, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.anomaly-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.anomaly-button.has-anomalies {
+  border-color: rgba(255, 68, 68, 0.3);
+  box-shadow: 0 8px 32px rgba(255, 68, 68, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 8px 32px rgba(255, 68, 68, 0.2); }
+  50% { box-shadow: 0 8px 32px rgba(255, 68, 68, 0.4); }
+  100% { box-shadow: 0 8px 32px rgba(255, 68, 68, 0.2); }
+}
+
+.anomaly-icon {
+  color: #ff4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+}
+
+.anomaly-button:hover .anomaly-icon {
+  color: #ff6666;
+  transform: scale(1.1);
+}
+
+.anomaly-counter {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #ff4444;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 2px solid rgba(15, 15, 15, 0.95);
+  animation: bounce 0.5s ease;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(255, 68, 68, 0.5);
+}
+
+@keyframes bounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.anomaly-panel {
+  position: absolute;
+  top: 58px;
+  right: 0;
+  width: 350px;
+  max-height: 400px;
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.98) 0%, rgba(25, 25, 25, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anomaly-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(234, 184, 78, 0.1) 0%, rgba(242, 212, 149, 0.05) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.anomaly-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.anomaly-title h3 {
+  color: #EAB84E;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.anomaly-count {
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(234, 184, 78, 0.2);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid rgba(234, 184, 78, 0.3);
+}
+
+.anomaly-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terra-settings-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #EAB84E;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.terra-settings-btn:hover {
+  background: rgba(234, 184, 78, 0.2);
+  border-color: rgba(234, 184, 78, 0.4);
+  transform: scale(1.05);
+}
+
+.refresh-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #EAB84E;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: rgba(234, 184, 78, 0.2);
+  border-color: rgba(234, 184, 78, 0.4);
+  transform: scale(1.05);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.terra-controls {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.terra-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.terra-control-group:last-child {
+  margin-bottom: 0;
+}
+
+.terra-control-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #EAB84E;
+  margin-bottom: 0.25rem;
+}
+
+.terra-control-group select {
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease;
+}
+
+.terra-control-group select:focus {
+  outline: none;
+  border-color: #EAB84E;
+  box-shadow: 0 0 0 2px rgba(234, 184, 78, 0.2);
+}
+
+.terra-control-group select:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.loading-anomalies {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  color: #EAB84E;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(234, 184, 78, 0.3);
+  border-top: 3px solid #EAB84E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-anomalies p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 0.5rem 0;
+  color: #EAB84E;
+}
+
+.loading-anomalies span {
+  font-size: 0.875rem;
+  color: rgba(234, 184, 78, 0.7);
+}
+
+.anomaly-location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fly-to-btn {
+  background: #007bff;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  padding: 4px 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  transition: background-color 0.2s;
+  margin-left: auto;
+}
+
+.fly-to-btn:hover {
+  background: #0056b3;
+}
+
+.fly-to-btn:active {
+  background: #004085;
+}
+
+.anomaly-time {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: #EAB84E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anomaly-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.no-anomalies {
+  text-align: center;
+  padding: 2rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.no-anomalies svg {
+  color: #44ff44;
+  margin-bottom: 0.5rem;
+}
+
+.no-anomalies p {
+  margin: 0.5rem 0;
+  font-weight: 500;
+}
+
+.no-anomalies span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.anomaly-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.anomaly-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.anomaly-info {
+  flex: 1;
+  margin-right: 0.5rem;
+}
+
+.anomaly-type {
+  color: #EAB84E;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.severity-badge {
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.anomaly-location {
+  color: #EAB84E;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.anomaly-description {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.anomaly-details {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.anomaly-details span {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+.anomaly-time {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.7rem;
+}
+
+.dismiss-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.dismiss-btn:hover {
+  background: rgba(255, 68, 68, 0.2);
+  border-color: rgba(255, 68, 68, 0.3);
+  color: #ff4444;
+  transform: scale(1.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .anomaly-button-container {
+    right: 15px;
+    top: 15px;
+  }
+  
+  .anomaly-panel {
+    width: calc(100vw - 30px);
+    right: -15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .anomaly-button-container {
+    right: 10px;
+    top: 10px;
+  }
+  
+  .anomaly-button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .anomaly-panel {
+    width: calc(100vw - 20px);
+    right: -10px;
+    top: 50px;
+  }
+}
