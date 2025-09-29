@@ -166,13 +166,13 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ appContext, nasaData })
             <div className="orb-core">
               {isProcessing ? (
                 <Loader size={24} className="spinning" />
-              ) : isSpeaking ? (
-                <Volume2 size={24} />
-              ) : isListening ? (
-                <Mic size={24} />
-              ) : (
-                <Bot size={24} />
-              )}
+                     ) : isSpeaking ? (
+                       <Volume2 size={24} />
+                     ) : isListening ? (
+                       <Mic size={24} />
+                     ) : (
+                       <div className="terra-orb-icon">T</div>
+                     )}
             </div>
           </div>
           <div className="orb-pulse"></div>
@@ -184,32 +184,22 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ appContext, nasaData })
           {isListening ? 'Listening...' : isSpeaking ? 'Speaking...' : isProcessing ? 'Processing...' : 'Ready'}
         </div>
         
-        {/* Manual start button if auto-start fails */}
-        {!isListening && !isSpeaking && !isProcessing && (
-          <button 
-            className="manual-start-btn"
-            onClick={() => voiceAssistant.startListening()}
-            title="Click to start voice recognition"
-          >
-            🎤 Start Voice Assistant
-          </button>
-        )}
       </div>
 
       {/* Expanded conversation panel */}
       {isExpanded && (
         <div className="voice-conversation-panel">
-          <div className="conversation-header">
-            <h3>Voice Earth Analyst</h3>
-            <button onClick={() => setIsExpanded(false)} className="close-btn">×</button>
-          </div>
+                 <div className="conversation-header">
+                   <h3>Terra AI Assistant</h3>
+                   <button onClick={() => setIsExpanded(false)} className="close-btn">×</button>
+                 </div>
           
           <div className="conversation-container">
-            {conversation.length === 0 && (
-              <div className="welcome-message">
-                <Bot size={32} />
-                <h4>Voice Earth Analyst</h4>
-                <p>Speak naturally to analyze climate data and NASA observations</p>
+                   {conversation.length === 0 && (
+                     <div className="welcome-message">
+                       <div className="terra-icon">T</div>
+                       <h4>Terra AI Assistant</h4>
+                       <p>Speak naturally to analyze climate data and NASA observations</p>
                 <div className="voice-tips">
                   <div className="tip">🎤 "What's the CO2 trend?"</div>
                   <div className="tip">🌡️ "Temperature anomalies"</div>
